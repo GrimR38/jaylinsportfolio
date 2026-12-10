@@ -762,6 +762,11 @@
                             <span class="mini-hex"></span>
                             <span class="project-text">Smart Green House</span>
                         </a>
+
+                        <button class="project-link" onclick="loadProject('riscv', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">RISC‑V Integer Classifier</span>
+                        </button>
                     </div>
 
                     <div class="toc-section">
@@ -781,6 +786,11 @@
                             <span class="mini-hex"></span>
                             <span class="project-text">G.R.I.M Studios</span>
                         </a>
+
+                        <button class="project-link" onclick="loadProject('voiceBattlegrounds', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Roblox</span>
+                        </button>
                     </div>
 
                     <div class="toc-section">
@@ -805,6 +815,21 @@
                             <span class="mini-hex"></span>
                             <span class="project-text">Custom Computing &amp; Hardware</span>
                         </a>
+
+                        <button class="project-link" onclick="loadProject('hive', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">The Hive</span>
+                        </button>
+
+                        <button class="project-link" onclick="loadProject('pcBuilding', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">PC Building</span>
+                        </button>
+
+                        <button class="project-link" onclick="loadProject('fabrication', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">3D Print Farm</span>
+                        </button>
                     </div>
 
                     <div class="toc-section">
@@ -814,10 +839,20 @@
                             <span class="mini-hex"></span>
                             <span class="project-text">Fulcrum SOC &amp; AI Security</span>
                         </a>
+
+                        <button class="project-link" onclick="loadProject('fcon', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">FCON27</span>
+                        </button>
                     </div>
 
                     <div class="toc-section">
                         <h3>Featured</h3>
+
+                        <button class="project-link" onclick="loadProject('parrot', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Parrot Program / GrimLoop</span>
+                        </button>
 
                         <button class="project-link" onclick="loadProject('ryznaiOld', this)">
                             <span class="mini-hex"></span>
@@ -1142,6 +1177,335 @@
                 primaryIcon: "",
                 secondaryUrl: "",
                 secondaryText: ""
+            },
+
+            riscv: {
+                "theme": "purple",
+                "category": "Academic Project",
+                "title": "RISC‑V Integer Classifier",
+                "summary": "An RV32 assembly program my team built for computer architecture. It counts positive, negative, and zero values in an array.",
+                "problemTitle": "Problem",
+                "problem": "How does the same loop behave in a single-cycle processor and a pipelined processor?",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Wrote and tested the integer classifier in Ripes. The eight-value test produced 3 positives, 3 negatives, and 2 zeros.",
+                    "Traced four sequential 32-bit loads, each four bytes apart.",
+                    "Identified the one-cycle load-use stall when a branch uses the register the previous load is still producing."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "I could explain the result from the instructions and pipeline trace, not just the final counters.",
+                "tags": [
+                    "RISC-V",
+                    "RV32I",
+                    "Ripes",
+                    "Assembly",
+                    "Pipelining"
+                ],
+                "hexes": [
+                    "RISC-V",
+                    "RV32I",
+                    "Ripes",
+                    "Assembly",
+                    "Pipelining"
+                ],
+                "note": "Team course project for Computer Architecture; the simulator made it possible to explain both correctness and performance.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "Program Design",
+                "approach": "The caller passes an array to a classification routine. The routine walks it one word at a time, separates negative, positive, and zero values, and writes the counts back to memory.",
+                "deepDiveTitle": "Pipeline Trace",
+                "deepDive": "In the five-stage model, the branch immediately after lw reads the loaded register. Forwarding does not make the load value ready soon enough, so Ripes shows a one-cycle stall. The four-byte address stride shows sequential access, but does not prove any particular cache hit.",
+                "endingTitle": "Validation",
+                "ending": "I used the final counters to check correctness independently of the pipeline trace. The eight-value test produced three positive, three negative, and two zero values."
+            },
+
+            hive: {
+                "theme": "purple",
+                "category": "Homelab Project",
+                "title": "The Hive",
+                "summary": "A mixed-OS fleet concept that puts spare laptops to work as task environments while dedicated GPUs handle model inference.",
+                "problemTitle": "Problem",
+                "problem": "Older laptops give me useful software environments, even when they cannot run the model I want.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Designed a separation between inference, the worker machine, and review of its output.",
+                    "Tested related foundations: a signed local model job on one GPU worker and SSH and browser automation on a Windows VM.",
+                    "Kept automatic scheduling and multi-machine deployment separate from the pieces already tested."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "The design lets me choose the machine for the job without requiring a GPU in every laptop.",
+                "tags": [
+                    "Windows",
+                    "Linux",
+                    "VMware",
+                    "Ollama",
+                    "Worker design"
+                ],
+                "hexes": [
+                    "Windows",
+                    "Linux",
+                    "VMware",
+                    "Ollama",
+                    "Worker design"
+                ],
+                "note": "The Hive is the execution fleet concept, not another name for Grim Grid or Unara.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "Why the Design Changed",
+                "approach": "The original idea had each spare laptop run its own small model. I changed direction: use better-equipped hardware for inference and let laptops contribute the OS and tools a task actually needs.",
+                "deepDiveTitle": "One Task, Two Kinds of Machine",
+                "deepDive": "The GPU host handles model inference; a Windows or Linux worker runs the job in the right environment. I want a bounded request and a result I can inspect, not unrestricted access across the fleet.",
+                "endingTitle": "What I Tested",
+                "ending": "One related GPU worker executed signed jobs, and a separate Windows baseline passed SSH and browser checks. Proving assignment across two different workers comes before automatic scheduling."
+            },
+
+            pcBuilding: {
+                "theme": "purple",
+                "category": "Hardware Hobby",
+                "title": "PC Building",
+                "summary": "I build, upgrade, and repurpose PCs, from my HP Omen gaming desktop to a dual-P100 machine for local AI.",
+                "problemTitle": "Problem",
+                "problem": "A build has to fit its purpose, case, power, and cooling budget, not just look good on a parts list.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Work through GPU fit, power delivery, airflow, and upgrade options on OEM systems.",
+                    "Repurposed an OptiPlex for two 16 GB Tesla P100 cards and explored directed airflow for their passive heatsinks.",
+                    "Planning a black-and-white gaming build; the case is picked, but the build is not finished."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "Keeping older hardware useful taught me to troubleshoot the whole system before replacing parts.",
+                "tags": [
+                    "PC Building",
+                    "Cooling",
+                    "PCIe",
+                    "OEM reuse",
+                    "GPUs"
+                ],
+                "hexes": [
+                    "PC Building",
+                    "Cooling",
+                    "PCIe",
+                    "OEM reuse",
+                    "GPUs"
+                ],
+                "note": "This is my personal hardware work, separate from the Grim Grid rack and the print farm.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "Choosing What to Keep",
+                "approach": "My Omen still has a useful role as a gaming PC. I look at the existing machine’s real limitations before choosing between an upgrade and a fresh build.",
+                "deepDiveTitle": "The Harder Build",
+                "deepDive": "Two passive P100 accelerators do not cool themselves like gaming cards. The dual-GPU OptiPlex project made airflow direction, clearance, and stability part of the build instead of afterthoughts.",
+                "endingTitle": "Where I’m Going Next",
+                "ending": "My next gaming build is a black-and-white setup. I already have the case, but the parts and final design are still open."
+            },
+
+            fabrication: {
+                "theme": "purple",
+                "category": "Homelab Project",
+                "title": "3D Print Farm",
+                "summary": "My print-farm project starts with useful parts for my own homelab, then works toward producing those parts consistently.",
+                "problemTitle": "Problem",
+                "problem": "A custom part that fits once is a good prototype. A farm needs repeatable fit and quality without spending more operator time and filament than the part is worth.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Built mostly PETG mounts for Grim Grid so equipment fits the 8U, 10-inch rack while leaving room for internal cabling and service access.",
+                    "Compared how several independent printers versus one higher-end multi-toolhead machine would affect throughput, changeover waste, and which orders could run in parallel.",
+                    "Explored Ferron as a way to assist with research, CAD preparation, and printability checks, with physical fit and quality still reviewed by hand."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "The rack mounts are the physical work I can point to today. The print-farm side builds on that with a plan to make prints reproducible before scaling up.",
+                "tags": [
+                    "3D Printing",
+                    "PETG",
+                    "CAD",
+                    "Fabrication",
+                    "Quality Control"
+                ],
+                "hexes": [
+                    "PETG",
+                    "3D Printing",
+                    "Mounts",
+                    "Fit testing",
+                    "Ferron"
+                ],
+                "note": "The rack parts are built; farm scaling and the AI workflow are in development.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "How I Prototype",
+                "approach": "Measure the real mounting points, model around the equipment and cable clearance, print a trial part, then fit it in the rack before repeating it.",
+                "deepDiveTitle": "What Scaling Changes",
+                "deepDive": "A farm has different bottlenecks than a single printer: jobs tie up a machine, material swaps create waste, and a failed fit costs both a reprint and operator time. I’m evaluating which hardware and batch habits actually help.",
+                "endingTitle": "What’s Working",
+                "ending": "Custom mounts are part of Grim Grid. A multi-printer production workflow and Ferron-assisted fabrication are still being evaluated."
+            },
+
+            parrot: {
+                "theme": "purple",
+                "category": "Featured Project",
+                "title": "Parrot Program",
+                "summary": "Parrot Program, also called GrimLoop, is an AI-assisted editing pipeline for turning streamer footage into short, vertical videos.",
+                "problemTitle": "Problem",
+                "problem": "Picking a funny timestamp is only the start. A good clip has to make sense to someone who never watched the stream, keep the original reaction clear, and build toward a payoff.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Separated the creative edit plan from Python and FFmpeg rendering. The plan specifies timestamps, vertical framing, captions, and sound cues.",
+                    "Used clip references and feedback to replace frantic cutting with a clearer setup, reaction, and payoff.",
+                    "Tested the renderer with private exports and kept a review step before publishing. Checked whether sound effects supported the joke instead of covering the streamer."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "The prototype turns editing feedback into something concrete I can test again: where a cut lands, whether dialogue stays clear, and whether an effect helps the story.",
+                "tags": [
+                    "Python",
+                    "FFmpeg",
+                    "Transcripts",
+                    "Video",
+                    "Review"
+                ],
+                "hexes": [
+                    "Python",
+                    "FFmpeg",
+                    "Transcripts",
+                    "Video",
+                    "Review"
+                ],
+                "note": "Parrot is a working editing prototype, not an unattended publishing system.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "How It Works",
+                "approach": "The editor works from footage and timestamped dialogue. It picks a self-contained moment and specifies the cuts, crop, and audio. FFmpeg executes those choices so I can revise the plan without rebuilding the renderer.",
+                "deepDiveTitle": "A Concrete Revision",
+                "deepDive": "In a seaplane collision test, I let the gameplay and facecam stay visible and timed the reaction sound just after impact. The effect was brief, and the original audio carried the aftermath.",
+                "endingTitle": "What’s Working",
+                "ending": "The workflow has produced private test exports. I still review editorial quality and audio sync, and only footage and assets cleared for reuse can be published."
+            },
+
+            voiceBattlegrounds: {
+                "theme": "purple",
+                "category": "Game Development",
+                "title": "Roblox",
+                "summary": "My Roblox work spans two separate studios: Voice Battlegrounds with Who Me Studios and Statue Carving with Misclick Games.",
+                "problemTitle": "Problem",
+                "problem": "Game development in Roblox Studio is collaborative, but a team still needs a reliable way to track script changes and keep each project’s development setup separate.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Voice Battlegrounds: helped connect Roblox Studio to shared Luau source through native Script Sync and confirmed the workflow by seeing a local change in Studio.",
+                    "Statue Carving: set up a separate development place and Script Sync for shared modules, server logic, and client scripts. Verified the setup with a server smoke test.",
+                    "Scoped Studio integrations to each workspace so Roblox tooling doesn’t spill over into unrelated projects."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "That setup gives each studio an independent development workflow and a repeatable way to verify changes before gameplay work builds on top of it.",
+                "tags": [
+                    "Roblox Studio",
+                    "Luau",
+                    "Script Sync",
+                    "Git",
+                    "Game Design"
+                ],
+                "hexes": [
+                    "Roblox Studio",
+                    "Luau",
+                    "Script Sync",
+                    "Git",
+                    "Teamwork"
+                ],
+                "note": "Two studios, two separate environments. This entry collects my Roblox game work in one place.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "Voice Battlegrounds",
+                "approach": "A team project where my documented contribution was helping make the Studio-to-Git development workflow reliable.",
+                "deepDiveTitle": "Statue Carving",
+                "deepDive": "The concept starts at a pedestal: choose a god, shape a block into a statue, and unlock a boss fight. I’m exploring how to let players carve freely while still guiding them toward a recognizable result.",
+                "endingTitle": "What’s Working",
+                "ending": "The Studio setup and smoke tests passed. Carving accuracy, boss progression, and persistent plot customization remain design and prototype work."
+            },
+
+            fcon: {
+                "theme": "purple",
+                "category": "Submitted Talk Proposal",
+                "title": "FCON27",
+                "summary": "Beyond ChatGPT: Building AI Systems That Actually Do Things.",
+                "problemTitle": "Problem",
+                "problem": "The session proposal grew out of my Fulcrum internship and the difference between applying AI and automating a repeatable process.",
+                "workTitle": "What I Worked On",
+                "work": [
+                    "Submitted an educational session proposal, acknowledged by the organizers.",
+                    "Proposed examples from AI-assisted investigations, homelab operations, and my own projects.",
+                    "Outlined when to use model judgment, deterministic steps, and human review."
+                ],
+                "impactTitle": "Why It Matters",
+                "impact": "This is a submitted proposal, not an accepted or delivered talk.",
+                "tags": [
+                    "FCON27",
+                    "Applied AI",
+                    "Automation",
+                    "Fulcrum",
+                    "Human review"
+                ],
+                "hexes": [
+                    "FCON27",
+                    "Applied AI",
+                    "Automation",
+                    "Fulcrum",
+                    "Human review"
+                ],
+                "note": "The proposed session is educational, not a product pitch.",
+                "banner": "",
+                "hideBanner": true,
+                "vision": "",
+                "expanded": true,
+                "primaryUrl": "",
+                "primaryText": "",
+                "primaryIcon": "github",
+                "secondaryUrl": "",
+                "secondaryText": "",
+                "approachTitle": "What I Want Attendees to Learn",
+                "approach": "Use deterministic software for steps that are repeatable, use AI where interpretation adds value, and review the result before acting when mistakes matter.",
+                "deepDiveTitle": "Why the Internship Matters",
+                "deepDive": "During my Fulcrum internship I worked around AI-assisted security investigations. That gave me a concrete starting point for discussing what an analyst can delegate and what still needs their judgment.",
+                "endingTitle": "Status",
+                "ending": "I submitted the proposal and the organizers acknowledged receipt. This entry documents the proposal; it is not an accepted or delivered talk."
             }
         };
 
