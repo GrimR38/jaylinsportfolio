@@ -86,7 +86,7 @@
         }
 
         .hero {
-            min-height: 85vh;
+            min-height: 0;
             display: flex;
             align-items: center;
             padding: 80px 0 55px;
@@ -606,6 +606,25 @@
                 padding: 30px 24px;
             }
         }
+        .selected-work { padding-top: 20px; scroll-margin-top: 100px; }
+        .work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 20px 0 12px; }
+        .work-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+        .work-card h3 { margin: 6px 0; color: #e4e0ed; }
+        .work-card a { text-decoration: underline; text-decoration-color: var(--purple-border); text-underline-offset: 4px; }
+        .work-card a:hover { color: var(--purple); }
+        .work-label { color: var(--purple); font-size: .88rem; font-weight: 700; }
+        a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+        @media (max-width: 850px) {
+            .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; }
+            .nav-links a { margin: 0; }
+        }
+        @media (max-width: 580px) {
+            .work-grid { grid-template-columns: 1fr; }
+            .hero { padding-top: 34px; padding-bottom: 28px; }
+            .hero-grid { gap: 22px; }
+            .hero-photo { width: 140px; height: 140px; }
+        }
     </style>
 </head>
 
@@ -633,20 +652,19 @@
                 <div class="hero-grid">
 
                     <div class="hero-content">
-                        <h1>Meet <span>Jaylin Belfield</span></h1>
+                        <h1>Jaylin <span>Belfield</span></h1>
 
-                        <h2>Computer Science Student</h2>
+                        <h2>AI systems &amp; software engineering</h2>
 
                         <p>
-                            Hi, I’m Jaylin Belfield, a future computer scientist focused on building AI-integrated
-                            projects with a specialization in game development and server infrastructure. I enjoy
-                            working with server hardware, video game mechanics, and LLM AI tools. Follow my journey
-                            as I strive to build my own technology company around these goals while completing my
-                            Computer Science degree and 2 minors at HCU.
+                            I’m a computer science student at Houston Christian University (Class of 2028).
+                            I build local AI tools, software workflows, and the infrastructure they run on.
+                            I’ve also worked in cybersecurity and applied AI as an intern at Fulcrum.
                         </p>
 
                         <div class="buttons">
-                            <a href="projects.html" class="btn btn-primary">View My Work</a>
+                            <a href="#selected-work" class="btn btn-primary">View selected work</a>
+                            <a href="#contact" class="btn btn-outline">Get in touch</a>
                         </div>
                     </div>
 
@@ -658,43 +676,25 @@
 
                 </div>
 
-                <div class="hex-map">
-                    <div class="hex">
-                        <div class="hex-inner">
-                            <h3>Java</h3>
-                            <p>Object-oriented programming, data structures, algorithms, and class projects.</p>
-                        </div>
-                    </div>
 
-                    <div class="hex">
-                        <div class="hex-inner">
-                            <h3>Servers</h3>
-                            <p>Hands-on rack infrastructure using Proxmox, pfSense, Linux, and VLAN planning.</p>
-                        </div>
-                    </div>
+            </div>
+        </section>
 
-                    <div class="hex">
-                        <div class="hex-inner">
-                            <h3>Startup</h3>
-                            <p>Building Belsade Tech, GRIM Studios, and ryznAi as long-term technology projects.</p>
-                        </div>
-                    </div>
-
-                    <div class="hex">
-                        <div class="hex-inner">
-                            <h3>Game Dev</h3>
-                            <p>Creating game systems, managing servers, and exploring Minecraft/anime-inspired projects.</p>
-                        </div>
-                    </div>
-
-                    <div class="hex">
-                        <div class="hex-inner">
-                            <h3>AI Systems</h3>
-                            <p>Learning to build AI-powered tools, student platforms, and backend systems for future products.</p>
-                        </div>
-                    </div>
+        <section class="selected-work" id="selected-work" aria-labelledby="selected-title">
+            <div class="container">
+                <p class="work-label">Portfolio highlights</p>
+                <h2 class="section-title" id="selected-title">Selected work</h2>
+                <div class="work-grid">
+                    <article class="work-card"><p class="work-label">Working core · V3.7 candidate</p><h3><a href="unara-ai-os.html">Unara AI OS</a></h3><p>Persistent project rooms, local model inference, and a file library built into one application.</p></article>
+                    <article class="work-card"><p class="work-label">Physical build · operating lab</p><h3><a href="grim-grid.html">Grim Grid</a></h3><p>A portable datacenter with custom PETG mounts, two Proxmox nodes, TrueNAS, and network monitoring.</p></article>
+                    <article class="work-card"><p class="work-label">Fleet design · foundations tested</p><h3><a href="the-hive.html">The Hive</a></h3><p>A mixed-OS workstation fleet design that separates local inference from where the work runs.</p></article>
+                    <article class="work-card"><p class="work-label">Prototype · private exports</p><h3><a href="recent-builds.html#parrot">Parrot / GrimLoop</a></h3><p>A streamer clipper that separates timestamped editing decisions from the Python/FFmpeg render.</p></article>
+                    <article class="work-card"><p class="work-label">Internship completed</p><h3><a href="fulcrum-soc-ai-security.html">Fulcrum internship</a></h3><p>Cybersecurity operations and applied AI, with a focus on analyst investigation workflows.</p></article>
+                    <article class="work-card"><p class="work-label">Submitted proposal</p><h3><a href="fcon27.html">FCON27</a></h3><p>A submitted talk proposal on when to use AI judgment, when to use conventional automation, and how to combine them.</p></article>
+                    <article class="work-card"><p class="work-label">Course project · team</p><h3><a href="risc-v-classifier.html">RISC-V integer classifier</a></h3><p>An RV32 assembly and pipeline project showing how a load-to-branch dependency creates a one-cycle stall.</p></article>
+                    <article class="work-card"><p class="work-label">Personal builds and experiments</p><h3><a href="custom-computing-hardware.html">PC building &amp; hardware</a></h3><p>A hands-on hobby spanning gaming PCs, OEM reuse, and custom cooling for passive datacenter GPUs.</p></article>
                 </div>
-
+                <a class="read-more" href="projects.html">Browse all projects</a>
             </div>
         </section>
 
@@ -727,7 +727,7 @@
 
         <section>
             <div class="container">
-                <h2 class="section-title featured-title">Featured Work</h2>
+                <h2 class="section-title featured-title">Earlier projects</h2>
 
                 <div class="featured-slider-wrap">
                     <div class="featured-slider">

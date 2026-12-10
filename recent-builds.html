@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recent Builds | Jaylin Belfield</title>
+<meta name="description" content="Jaylin Belfield’s recent work in AI-assisted media editing, Roblox development, and 3D printing.">
+<style>
+*{box-sizing:border-box} html{scroll-padding-top:20px}
+body{margin:0;color:#d4d8e2;background:#131820;font:1rem/1.6 Arial,sans-serif}
+header{border-bottom:1px solid #3d364b;background:#191f2a} .wrap{width:min(92%,1040px);margin:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:16px 0}
+a{color:#d7bffd;text-underline-offset:4px} a:focus-visible{outline:2px solid #e9dbff;outline-offset:4px}
+nav{display:flex;gap:10px 16px;flex-wrap:wrap} main{padding:44px 0 52px}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.06;color:#f0eaf9} h2{font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.15;color:#f0eaf9} h3{font-size:1.03rem;color:#f2ebfb}
+.label{color:#d7bffd;font-weight:700;font-size:.875rem;margin-bottom:7px}
+.intro{max-width:680px;margin:12px 0 20px} .jump{margin-bottom:26px}
+article{padding:clamp(17px,4vw,30px);background:#202632;border:1px solid #493d5a;border-radius:18px;margin:16px 0;scroll-margin-top:8px}
+article:target{border-color:#c0a2e9} .summary{margin:12px 0 20px;font-size:1.06rem}
+.detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px} .detail p{margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:9px 0 0} .flow li{padding:5px 10px;background:#332c41;border:1px solid #534363;border-radius:8px;color:#e7dbf4;font-size:.89rem}
+@media(max-width:640px){.detail{grid-template-columns:1fr;gap:14px}main{padding-top:27px}}
+</style>
+</head>
+<body><header><div class="wrap"><strong>Jaylin Belfield</strong><nav aria-label="Portfolio"><a href="index.html">Home</a><a href="projects.html">All projects</a></nav></div></header>
+<main class="wrap"><p class="label">Project notes</p><h1>Recent builds</h1><p class="intro">What I built, what I tested, and what’s still in development.</p>
+<nav class="jump" aria-label="Jump to a project"><a href="#parrot">Parrot Program / GrimLoop</a><a href="#voice">Voice Battlegrounds</a><a href="#statue">Statue Carving</a><a href="#forge">3D printing &amp; Ferron</a></nav>
+<article id="parrot" aria-labelledby="parrot-title">
+  <p class="label">AI media · Prototype</p>
+  <h2 id="parrot-title">Parrot Program / GrimLoop</h2>
+  <p class="summary">An AI-assisted editing pipeline that turns streamer footage into short, vertical clips.</p>
+  <div class="detail"><div><h3>What I worked on</h3><p>The editor plans cuts, reframing, captions, and sound cues. Python and FFmpeg render the plan separately, so a rough edit can be reviewed and revised without starting over.</p></div><div><h3>Where it stands</h3><p>The workflow has produced private test exports. Human review still gates clip quality, and automatic publishing is not part of the demonstrated workflow.</p></div></div>
+  <h3>Workflow at a glance</h3>
+  <ol class="flow"><li>Footage and transcript</li><li>Timestamped edit plan</li><li>FFmpeg render</li><li>Human review</li></ol>
+</article><article id="voice" aria-labelledby="voice-title">
+  <p class="label">Roblox · Team development</p>
+  <h2 id="voice-title">Voice Battlegrounds</h2>
+  <p class="summary">A collaborative Roblox project from Who Me Studios.</p>
+  <div class="detail"><div><h3>What I worked on</h3><p>I helped connect Roblox Studio to a shared source workflow. We used Script Sync to move between local Luau files and Studio and confirmed the workflow with a smoke test.</p></div><div><h3>Where it stands</h3><p>The development workflow was verified in Studio. This case study focuses on the collaboration setup, not a public release or gameplay performance.</p></div></div>
+  <h3>Workflow at a glance</h3>
+  <ol class="flow"><li>Luau source</li><li>Script Sync</li><li>Roblox Studio</li><li>Smoke test</li></ol>
+</article><article id="statue" aria-labelledby="statue-title">
+  <p class="label">Roblox · Early prototype</p>
+  <h2 id="statue-title">Statue Carving</h2>
+  <p class="summary">A separate Misclick Games prototype about carving mythological statues and unlocking boss fights.</p>
+  <div class="detail"><div><h3>What I worked on</h3><p>I set up the Roblox Studio development place and Script Sync for shared modules, server logic, and client scripts. I kept the project tooling isolated from Voice Battlegrounds.</p></div><div><h3>Where it stands</h3><p>The project setup passed a server smoke test. Freeform carving, scoring, and boss progression are design goals, not finished features.</p></div></div>
+  <h3>Planned gameplay loop</h3>
+  <ol class="flow"><li>Choose a god</li><li>Carve the statue</li><li>Unlock the fight</li></ol>
+</article><article id="forge" aria-labelledby="forge-title">
+  <p class="label">Fabrication · Physical build + experiment</p>
+  <h2 id="forge-title">3D printing &amp; Ferron</h2>
+  <p class="summary">Custom 3D-printed mounts make room for compute, storage, and networking in my portable Grim Grid rack.</p>
+  <div class="detail"><div><h3>What I worked on</h3><p>I used mostly PETG mounts to fit equipment inside an 8U, 10-inch enclosure while keeping the design modular and the cabling internal.</p></div><div><h3>Where it stands</h3><p>The rack mounts are the hands-on build. Ferron is a separate experiment in using AI to assist with research, modeling, and printability review; it is not an automated fabrication system.</p></div></div>
+  <h3>Workflow at a glance</h3>
+  <ol class="flow"><li>Equipment dimensions</li><li>Mount design</li><li>PETG fit</li><li>Rack integration</li></ol>
+</article>
+</main></body></html>

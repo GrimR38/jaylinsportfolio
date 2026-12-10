@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Jaylin Belfield</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: rgb(19, 24, 32);
+            --panel: rgba(31, 38, 50, 0.82);
+            --panel-dark: rgb(24, 30, 40);
+            --border: rgba(190, 170, 220, 0.24);
+            --border-strong: rgba(190, 170, 220, 0.38);
+            --text-main: #c9ced6;
+            --text-soft: #aeb5c0;
+            --text-muted: #8f98a6;
+
+            --accent: #b9a3d8;
+            --accent-soft: rgba(185, 163, 216, 0.14);
+            --accent-border: rgba(185, 163, 216, 0.35);
+
+            --purple: #b9a3d8;
+            --purple-soft: rgba(185, 163, 216, 0.14);
+            --purple-border: rgba(185, 163, 216, 0.35);
+
+            --blue: #8fb8ff;
+            --blue-soft: rgba(143, 184, 255, 0.14);
+            --blue-border: rgba(143, 184, 255, 0.35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(185, 163, 216, 0.10), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(185, 163, 216, 0.06), transparent 38%),
+                var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        body.ryzn-theme {
+            background:
+                radial-gradient(circle at top left, rgba(143, 184, 255, 0.11), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(143, 184, 255, 0.07), transparent 38%),
+                var(--background);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .page-shell {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            min-height: 100vh;
+            transition: 0.25s ease;
+        }
+
+        .page-shell.sidebar-collapsed {
+            grid-template-columns: 78px minmax(0, 1fr);
+        }
+
+        .sidebar-frame {
+            border-right: 1px solid var(--border-strong);
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(24, 30, 40, 0.88),
+                    rgba(19, 24, 32, 0.94)
+                );
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            align-self: start;
+            transition: 0.25s ease;
+        }
+
+        .sidebar-toggle {
+            position: absolute;
+            top: 24px;
+            right: -15px;
+            width: 32px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid var(--accent-border);
+            background: rgba(24, 30, 40, 0.96);
+            color: var(--accent);
+            cursor: pointer;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--accent-soft);
+            transform: translateX(2px);
+        }
+
+        .sidebar-toggle span {
+            display: inline-block;
+            transition: 0.25s ease;
+        }
+
+        .page-shell.sidebar-collapsed .sidebar-toggle span {
+            transform: rotate(180deg);
+        }
+
+        .sidebar {
+            height: 100vh;
+            overflow-y: auto;
+            padding: 38px 24px 28px 28px;
+            transition: 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-shell.sidebar-collapsed .sidebar {
+            padding: 38px 16px 28px 16px;
+        }
+
+        .sidebar-title {
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(185, 163, 216, 0.18);
+            transition: 0.25s ease;
+        }
+
+        .sidebar-title h1 {
+            font-size: 1.75rem;
+            color: #d2d6dc;
+            line-height: 1.2;
+            transition: 0.25s ease;
+        }
+
+        .sidebar-title h1 span {
+            color: var(--accent);
+        }
+
+        .page-shell.sidebar-collapsed .sidebar-title {
+            border-bottom: none;
+            margin-bottom: 18px;
+            padding-bottom: 0;
+        }
+
+        .page-shell.sidebar-collapsed .sidebar-title h1,
+        .page-shell.sidebar-collapsed .toc-section h3,
+        .page-shell.sidebar-collapsed .project-link .project-text,
+        .page-shell.sidebar-collapsed .back-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .toc-wrapper {
+            flex: 1;
+        }
+
+        .toc-section {
+            margin-bottom: 30px;
+        }
+
+        .toc-section h3 {
+            color: var(--accent);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+            transition: 0.25s ease;
+        }
+
+        .project-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            background: transparent;
+            color: var(--text-soft);
+            border: 1px solid transparent;
+            padding: 11px 12px;
+            border-radius: 12px;
+            margin-bottom: 7px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-size: 0.94rem;
+            overflow: hidden;
+        }
+
+        .project-link:hover {
+            background: var(--accent-soft);
+            color: #d7dbe2;
+            border-color: var(--accent-border);
+        }
+
+        .project-link.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent-border);
+        }
+
+        .page-shell.sidebar-collapsed .project-link {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .mini-hex {
+            width: 13px;
+            height: 12px;
+            min-width: 13px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+            box-shadow: 0 0 10px rgba(185, 163, 216, 0.12);
+        }
+
+        .project-link.active .mini-hex {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .project-text,
+        .back-text {
+            transition: 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar-back {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(185, 163, 216, 0.18);
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-soft);
+            border: 1px solid rgba(185, 163, 216, 0.18);
+            border-radius: 12px;
+            padding: 12px 14px;
+            transition: 0.25s ease;
+            overflow: hidden;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-color: var(--accent-border);
+            transform: translateX(-2px);
+        }
+
+        .back-arrow {
+            font-size: 1.3rem;
+            line-height: 1;
+            color: var(--accent);
+            min-width: 18px;
+        }
+
+        .page-shell.sidebar-collapsed .back-link {
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .main-panel {
+            min-width: 0;
+            padding: 42px 0 80px;
+        }
+
+        .main-inner {
+            width: 92%;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .project-banner {
+            min-height: 240px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 26px;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(19, 24, 32, 0.25), rgba(19, 24, 32, 0.78)),
+                url("train.jpg");
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.24);
+            position: relative;
+        }
+
+        .project-banner.hide {
+            display: none;
+        }
+
+        .project-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top right, var(--accent-soft), transparent 38%),
+                linear-gradient(180deg, transparent, rgba(19, 24, 32, 0.45));
+            pointer-events: none;
+        }
+
+        .project-view {
+            background: rgba(31, 38, 50, 0.78);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.26);
+        }
+
+        .project-hero {
+            position: relative;
+            min-height: 280px;
+            padding: 36px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) 0.9fr;
+            gap: 28px;
+            align-items: center;
+            background:
+                linear-gradient(135deg, rgba(19, 24, 32, 0.94), rgba(31, 38, 50, 0.88)),
+                radial-gradient(circle at top right, var(--accent-soft), transparent 38%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-kicker {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .project-hero h2 {
+            font-size: 2.45rem;
+            color: #d2d6dc;
+            line-height: 1.12;
+            margin-bottom: 14px;
+        }
+
+        .project-hero p {
+            color: var(--text-soft);
+            max-width: 760px;
+        }
+
+        .vision-statement {
+            display: none;
+            margin-top: 20px;
+            padding: 24px;
+            border-radius: 18px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: #dce8ff;
+            font-size: 1.75rem;
+            line-height: 1.18;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+        }
+
+        .vision-statement.show {
+            display: block;
+        }
+
+        .hex-cluster {
+            min-height: 230px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hex {
+            width: 132px;
+            height: 116px;
+            clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            position: absolute;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+        }
+
+        .hex span {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+
+        .hex.hex-main {
+            width: 165px;
+            height: 145px;
+            background: var(--accent-soft);
+            z-index: 2;
+        }
+
+        .hex-1 { transform: translate(-110px, -55px); }
+        .hex-2 { transform: translate(105px, -48px); }
+        .hex-3 { transform: translate(-105px, 60px); }
+        .hex-4 { transform: translate(110px, 62px); }
+
+        .project-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 28px;
+            padding: 34px;
+        }
+
+        .content-card {
+            background: rgba(24, 30, 40, 0.72);
+            border: 1px solid rgba(185, 163, 216, 0.18);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 22px;
+        }
+
+        .content-card.hidden {
+            display: none;
+        }
+
+        .content-card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.12rem;
+        }
+
+        .content-card p {
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+
+        .content-card ul {
+            margin-left: 20px;
+            color: var(--text-main);
+        }
+
+        .content-card li {
+            margin-bottom: 8px;
+        }
+
+        .side-note {
+            background: rgba(24, 30, 40, 0.72);
+            border: 1px solid rgba(185, 163, 216, 0.18);
+            border-radius: 18px;
+            padding: 22px;
+            height: fit-content;
+            position: sticky;
+            top: 35px;
+        }
+
+        .side-note h3 {
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: bold;
+        }
+
+        .notebook-note {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(185, 163, 216, 0.18);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .project-action-link {
+            margin-top: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-weight: bold;
+            transition: 0.25s ease;
+            text-align: center;
+        }
+
+        .project-action-link.show {
+            display: flex;
+        }
+
+        .project-action-link:hover {
+            background: rgba(185, 163, 216, 0.28);
+            transform: translateY(-2px);
+        }
+
+        body.ryzn-theme .project-action-link:hover {
+            background: rgba(143, 184, 255, 0.24);
+        }
+
+        .github-icon,
+        .demo-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        .github-icon svg,
+        .demo-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-soft);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            grid-column: 1 / -1;
+            background: rgba(19, 24, 32, 0.78);
+            border-top: 1px solid var(--border);
+            padding: 45px 0;
+            color: var(--text-soft);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .footer-container {
+            width: 92%;
+            max-width: 1320px;
+            margin: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-grid h3 {
+            color: #d2d6dc;
+            margin-bottom: 10px;
+        }
+
+        .footer-grid h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .footer-grid p {
+            color: var(--text-soft);
+            max-width: 580px;
+            margin-bottom: 18px;
+        }
+
+        .footer-verse {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 560px;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links a {
+            color: var(--text-soft);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .resume-btn {
+            margin-top: 6px;
+        }
+
+        @media (max-width: 1150px) {
+            .page-shell,
+            .page-shell.sidebar-collapsed {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-frame {
+                position: relative;
+                top: 0;
+                min-height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-strong);
+            }
+
+            .sidebar-toggle {
+                display: none;
+            }
+
+            .sidebar {
+                height: auto;
+                padding: 28px;
+            }
+
+            .page-shell.sidebar-collapsed .sidebar-title h1,
+            .page-shell.sidebar-collapsed .toc-section h3,
+            .page-shell.sidebar-collapsed .project-link .project-text,
+            .page-shell.sidebar-collapsed .back-text {
+                opacity: 1;
+                width: auto;
+                overflow: visible;
+                pointer-events: auto;
+            }
+
+            .page-shell.sidebar-collapsed .project-link,
+            .page-shell.sidebar-collapsed .back-link {
+                justify-content: flex-start;
+                padding: 11px 12px;
+            }
+
+            .project-hero,
+            .project-body {
+                grid-template-columns: 1fr;
+            }
+
+            .hex-cluster {
+                min-height: 260px;
+            }
+
+            .side-note {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .project-banner {
+                min-height: 190px;
+            }
+
+            .project-hero h2 {
+                font-size: 2rem;
+            }
+
+            .vision-statement {
+                font-size: 1.35rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .project-hero,
+            .project-body {
+                padding: 24px;
+            }
+
+            .main-inner {
+                width: 90%;
+            }
+
+            .project-banner {
+                min-height: 165px;
+            }
+
+            .hex {
+                width: 110px;
+                height: 98px;
+            }
+
+            .hex.hex-main {
+                width: 135px;
+                height: 120px;
+            }
+
+            .hex-1 { transform: translate(-78px, -58px); }
+            .hex-2 { transform: translate(78px, -50px); }
+            .hex-3 { transform: translate(-78px, 58px); }
+            .hex-4 { transform: translate(78px, 60px); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page-shell">
+
+        <aside class="sidebar-frame">
+            <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle project navigation">
+                <span>‹</span>
+            </button>
+
+            <div class="sidebar">
+                <div class="toc-wrapper">
+                    <div class="sidebar-title">
+                        <h1>My <span>Projects</span></h1>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Recent Builds</h3>
+                        <a class="project-link" href="recent-builds.html#parrot"><span class="mini-hex"></span><span class="project-text">Parrot Program / GrimLoop</span></a>
+                        <a class="project-link" href="recent-builds.html#voice"><span class="mini-hex"></span><span class="project-text">Voice Battlegrounds</span></a>
+                        <a class="project-link" href="recent-builds.html#statue"><span class="mini-hex"></span><span class="project-text">Statue Carving</span></a>
+                        <a class="project-link" href="recent-builds.html#forge"><span class="mini-hex"></span><span class="project-text">3D printing &amp; Ferron</span></a>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Academic</h3>
+
+                        <button class="project-link active" onclick="loadProject('train', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Hogwarts Train System</span>
+                        </button>
+
+                        <a class="project-link" href="smart-greenhouse.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Smart Green House</span>
+                        </a>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Business</h3>
+
+                        <a class="project-link" href="belsade-tech.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Belsade Tech</span>
+                        </a>
+
+                        <button class="project-link" onclick="loadProject('ryznaiNew', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">ryznAI (new)</span>
+                        </button>
+
+                        <a class="project-link" href="grim-studios.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">G.R.I.M Studios</span>
+                        </a>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Homelab</h3>
+
+                        <a class="project-link" href="grim-grid.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Grim Grid</span>
+                        </a>
+
+                        <a class="project-link" href="unara-ai-os.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Unara AI OS</span>
+                        </a>
+
+                        <a class="project-link" href="llm-systems-engineering.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">LLM Systems Engineering</span>
+                        </a>
+
+                        <a class="project-link" href="custom-computing-hardware.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Custom Computing &amp; Hardware</span>
+                        </a>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Professional</h3>
+
+                        <a class="project-link" href="fulcrum-soc-ai-security.html">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Fulcrum SOC &amp; AI Security</span>
+                        </a>
+                    </div>
+
+                    <div class="toc-section">
+                        <h3>Featured</h3>
+
+                        <button class="project-link" onclick="loadProject('ryznaiOld', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">ryznAI (old)</span>
+                        </button>
+
+                        <button class="project-link" onclick="loadProject('portfolio', this)">
+                            <span class="mini-hex"></span>
+                            <span class="project-text">Portfolio Website</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-back">
+                    <a href="index.html" class="back-link">
+                        <span class="back-arrow">←</span>
+                        <span class="back-text">Back to Portfolio</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <section class="main-panel">
+            <div class="main-inner">
+
+                <div class="project-banner" id="projectBanner"></div>
+
+                <article class="project-view">
+                    <div class="project-hero">
+                        <div>
+                            <div class="project-kicker" id="projectCategory">Academic Project</div>
+                            <h2 id="projectTitle">Hogwarts Train System</h2>
+                            <p id="projectSummary">
+                                A Java-based data structures project designed around a Hogwarts-inspired train
+                                system simulation. The project demonstrates object-oriented programming,
+                                inheritance, polymorphism, collections, searching, sorting, trees, maps,
+                                and graph algorithms.
+                            </p>
+
+                            <div class="vision-statement" id="visionStatement"></div>
+                        </div>
+
+                        <div class="hex-cluster" id="hexCluster">
+                            <div class="hex hex-main"><span>Java</span></div>
+                            <div class="hex hex-1"><span>OOP</span></div>
+                            <div class="hex hex-2"><span>AVL Tree</span></div>
+                            <div class="hex hex-3"><span>HashMap</span></div>
+                            <div class="hex hex-4"><span>Graphs</span></div>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <div>
+                            <div class="content-card">
+                                <h3 id="problemTitle">Problem</h3>
+                                <p id="projectProblem">
+                                    The Hogwarts Train System was built to solve a learning problem: data structures can feel disconnected when they are only practiced in small isolated examples.
+                                </p>
+                            </div>
+
+                            <div class="content-card">
+                                <h3 id="workTitle">What I Worked On</h3>
+                                <ul id="projectWork">
+                                    <li>Created multiple train car classes using inheritance and polymorphism.</li>
+                                    <li>Used collections such as ArrayList, LinkedList, Queue, and HashMap.</li>
+                                    <li>Implemented sorting and recursive binary search.</li>
+                                    <li>Used an AVL tree to index train cars by car ID.</li>
+                                    <li>Built graph-based station routes using Dijkstra’s shortest path algorithm and Prim’s minimum spanning tree algorithm.</li>
+                                </ul>
+                            </div>
+
+                            <div class="content-card hidden" id="approachCard">
+                                <h3 id="approachTitle">Our Approach</h3>
+                                <p id="projectApproach"></p>
+                            </div>
+
+                            <div class="content-card hidden" id="deepDiveCard">
+                                <h3 id="deepDiveTitle">Technical Deep Dive</h3>
+                                <p id="projectDeepDive"></p>
+                            </div>
+
+                            <div class="content-card hidden" id="endingCard">
+                                <h3 id="endingTitle">How Did It End</h3>
+                                <p id="projectEnding"></p>
+                            </div>
+
+                            <div class="content-card">
+                                <h3 id="impactTitle">Why It Matters</h3>
+                                <p id="projectImpact">
+                                    This project helped me connect classroom data structures to a more realistic software system.
+                                </p>
+                            </div>
+                        </div>
+
+                        <aside class="side-note">
+                            <h3>Project Tags</h3>
+                            <div class="tag-list" id="projectTags">
+                                <span class="tag">Java</span>
+                                <span class="tag">OOP</span>
+                                <span class="tag">Data Structures</span>
+                                <span class="tag">AVL Tree</span>
+                                <span class="tag">HashMap</span>
+                                <span class="tag">Dijkstra</span>
+                                <span class="tag">Prim</span>
+                            </div>
+
+                            <div class="notebook-note" id="projectNote">
+                                Notebook note: This is one of my strongest academic projects because it combines
+                                multiple data structures into one complete system.
+                            </div>
+
+                            <a
+                                href="https://github.com/deonharvey0101/Hogwarts-Project"
+                                class="project-action-link show"
+                                id="primaryProjectLink"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="github-icon" aria-hidden="true" id="primaryActionIcon"></span>
+                                <span id="primaryProjectText">Visit Project on GitHub</span>
+                            </a>
+
+                            <a
+                                href="#"
+                                class="project-action-link"
+                                id="secondaryProjectLink"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="demo-icon" aria-hidden="true" id="secondaryActionIcon"></span>
+                                <span id="secondaryProjectText"></span>
+                            </a>
+                        </aside>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <footer id="contact">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <div>
+                        <h3>Jaylin Belfield</h3>
+                        <p>
+                            Computer Science Major with a minor in both Business and Mathematics learning to build
+                            AI-powered tools and supply server hardware services while performing in game development.
+                        </p>
+
+                        <p class="footer-verse">
+                            “The harvest truly is great, but the labourers are few: pray ye therefore the Lord of the harvest,
+                            that he would send forth labourers into his harvest.” — Luke 10:2
+                        </p>
+
+                        <a href="Jaylin%20Belfield%27s%20Resume%202025.pdf" class="btn btn-outline resume-btn">Resume</a>
+                    </div>
+
+                    <div>
+                        <h4>Quick Links</h4>
+                        <div class="footer-links">
+                            <a href="index.html">Home</a>
+                            <a href="about.html">About</a>
+                            <a href="projects.html">Projects</a>
+                            <a href="https://belsade-tech-site.vercel.app/">Services</a>
+                            <a href="#contact">Contact</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4>Connect</h4>
+                        <div class="footer-links">
+                            <a href="https://github.com/JaylinJBelfield">GitHub</a>
+                            <a href="https://www.linkedin.com/in/jaylin-belfield-6abb72360/">LinkedIn</a>
+                            <a href="https://www.youtube.com/@grim_r3861">YouTube</a>
+                            <a href="mailto:Jbelfieldj@hc.edu">Jbelfieldj@hc.edu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        const githubIcon = `
+            <svg viewBox="0 0 24 24">
+                <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.1 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.42.36.78 1.07.78 2.16v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+        `;
+
+        const demoIcon = `
+            <svg viewBox="0 0 24 24">
+                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/>
+            </svg>
+        `;
+
+        const projects = {
+            train: {
+                theme: "purple",
+                category: "Academic Project",
+                title: "Hogwarts Train System",
+                summary: "A Java-based data structures project designed around a Hogwarts-inspired train system simulation. The project demonstrates object-oriented programming, inheritance, polymorphism, collections, searching, sorting, trees, maps, and graph algorithms.",
+                problemTitle: "Problem",
+                problem: "The Hogwarts Train System was built to solve a learning problem: data structures can feel disconnected when they are only practiced in small isolated examples. I wanted to connect object-oriented programming, collections, searching, sorting, trees, maps, and graph algorithms into one larger system that felt easier to explain and demonstrate.",
+                workTitle: "What I Worked On",
+                work: [
+                    "Created multiple train car classes using inheritance and polymorphism.",
+                    "Used collections such as ArrayList, LinkedList, Queue, and HashMap.",
+                    "Implemented manual sorting demonstrations and recursive binary search.",
+                    "Used an AVL tree to index train cars by car ID for balanced lookup.",
+                    "Built graph-based station routes using Dijkstra’s shortest path algorithm and Prim’s minimum spanning tree algorithm."
+                ],
+                impactTitle: "Why It Matters",
+                impact: "This project helped me connect classroom data structures to a more realistic software system. Instead of only learning each structure separately, I practiced using them together inside one larger simulation with objects, routes, searches, sorting, and system behavior.",
+                tags: ["Java", "OOP", "Data Structures", "AVL Tree", "HashMap", "Dijkstra", "Prim"],
+                hexes: ["Java", "OOP", "AVL Tree", "HashMap", "Graphs"],
+                note: "Notebook note: This is one of my strongest academic projects because it combines multiple data structures into one complete system.",
+                banner: "train.jpg",
+                hideBanner: false,
+                vision: "",
+                expanded: false,
+                primaryUrl: "https://github.com/deonharvey0101/Hogwarts-Project",
+                primaryText: "Visit Project on GitHub",
+                primaryIcon: "github",
+                secondaryUrl: "",
+                secondaryText: ""
+            },
+
+            ryznaiNew: {
+                theme: "blue",
+                category: "Business Project",
+                title: "ryznAI (new)",
+                summary: "A new project direction under an old name, rebuilt with different goals, a cleaner vision, and a stronger connection to future AI-powered systems.",
+                problemTitle: "The Vision",
+                problem: "ryznAI is being reimagined as a new project with a sharper direction. Instead of only being tied to the original student-demo concept, the new version is meant to become a cleaner, more intentional AI-powered platform direction connected to useful tools, better workflows, and stronger long-term product goals.",
+                workTitle: "Current Direction",
+                work: [
+                    "Rebuilding the identity of the project around a stronger AI product vision.",
+                    "Separating the new direction from the older student demo version.",
+                    "Planning cleaner goals around AI-powered tools, automation, and practical workflows.",
+                    "Keeping the name while changing the purpose, structure, and future direction."
+                ],
+                impactTitle: "Why It Matters",
+                impact: "This version matters because it gives the ryznAI name a second life. It keeps the original energy of the idea but gives it room to grow into something more focused, useful, and aligned with my long-term technology goals.",
+                tags: ["AI Tools", "New Direction", "Product Vision", "Automation", "Belsade Tech"],
+                hexes: ["ryznAI", "New", "Vision", "AI Tools", "Future"],
+                note: "Notebook note: This is the new direction for ryznAI, separate from the older live demo version.",
+                banner: "ai.jpg",
+                hideBanner: false,
+                vision: "A new project with an old name — rebuilt with a different direction, sharper goals, and a bigger vision.",
+                expanded: false,
+                primaryUrl: "",
+                primaryText: "",
+                primaryIcon: "",
+                secondaryUrl: "",
+                secondaryText: ""
+            },
+
+            ryznaiOld: {
+                theme: "blue",
+                category: "Featured Project",
+                title: "ryznAI (old)",
+                summary: "An early AI-powered student platform concept connected to education, responsible AI use, learning tools, backend systems, and a live demo.",
+                problemTitle: "Problem",
+                problem: "The original ryznAI idea came from seeing how unethically AI can be used in educational environments. Students can use AI to skip the learning process, generate work without understanding it, or rely on tools in ways that damage academic honesty. I use AI a lot to teach myself, so I also saw a more personal issue: AI tools often lack continuity, forget your learning context, and can spoon-feed answers without adapting to your learning style. If you are not careful, that can train you to become lazy instead of helping you become more skilled.",
+                workTitle: "What I Worked On",
+                work: [
+                    "Planned an AI-powered student platform focused on learning support instead of replacing student effort.",
+                    "Explored JavaScript, Mermaid JS, Python scripting, graphing tools, and third-party AI services.",
+                    "Designed the experience around tutoring, continuity, and user-specific learning context.",
+                    "Built the project as an early live demo to test the direction, presentation, and educational value.",
+                    "Worked toward an AI assistant that could help students learn how to solve problems instead of simply handing them finished answers."
+                ],
+                approachTitle: "Our Approach",
+                approach: "Our approach was to prototype quickly by integrating a stack of third-party services around language models, voice models, and supporting tools rather than building every system from scratch. The goal was to create a tutoring layer that could maintain personal context, understand the user’s coursework, and adapt explanations based on how the student actually learns. We pushed into tool-based learning by integrating Desmos graphing into math sections so the assistant could support visual reasoning instead of only producing text. The product direction was centered on a feedback loop: the more the student talked to the AI, corrected it, and explained their learning style, the better the system could become at teaching that specific user.",
+                deepDiveTitle: "Technical Deep Dive",
+                deepDive: "The base model workflow relied on orchestration more than training a custom model from scratch. We treated the large language model as the reasoning layer, then wrapped it with user context, course-aware prompts, external tools, and interface logic. The system direction included persistent user learning profiles, structured prompt routing, third-party model calls, voice capability experiments, and math-tool integrations such as Desmos for graphing support. In developer terms, the goal was not just to call an AI model; it was to build a tutoring pipeline around the model so the output could be shaped by course material, previous conversations, user-declared learning preferences, and task-specific tools.",
+                endingTitle: "How Did It End",
+                ending: "The project slowed down because we outsourced and depended on a lot of paid resources, including third-party AI services, voice tools, and external systems. Eventually, funding became a real limitation before we could fully conclude the project. The team also changed over time, which made it harder to keep the same pace and direction. Even though that version ended before reaching the full vision, it pushed me in a great direction. It helped lead into the founding of Belsade Tech and gave the new ryznAI vision a much stronger base idea.",
+                impactTitle: "Why It Matters",
+                impact: "This project matters because it represents one of my first serious attempts to connect AI with education in a responsible way. It helped me think about the difference between AI as a shortcut and AI as a tool that can support real learning.",
+                tags: ["LLM AI", "Student Tools", "Responsible AI", "Education", "JavaScript", "Mermaid JS", "Python Script", "Desmos"],
+                hexes: ["LLM AI", "Students", "Ethics", "Tools", "Demo"],
+                note: "Notebook note: ryznAI old is the original student-focused AI demo and concept.",
+                banner: "ai.jpg",
+                hideBanner: false,
+                vision: "",
+                expanded: true,
+                primaryUrl: "https://github.com/3d3n-ops/ryznAI",
+                primaryText: "View ryznAI on GitHub",
+                primaryIcon: "github",
+                secondaryUrl: "https://www.ryznai.com",
+                secondaryText: "Check Out the Live Demo"
+            },
+
+            portfolio: {
+                theme: "purple",
+                category: "Featured Project",
+                title: "Portfolio Website",
+                summary: "A personal website project used to present my computer science journey, projects, business direction, and technical identity.",
+                problemTitle: "Problem",
+                problem: "I needed a central place to present my computer science journey, academic projects, infrastructure work, game development background, and business direction. A normal resume alone does not fully show the range of what I am building, so this portfolio became a way to organize my identity and projects in one public-facing website.",
+                workTitle: "What I Worked On",
+                work: [
+                    "Designed a custom HTML and CSS portfolio.",
+                    "Built pages for home, about, and projects.",
+                    "Used visual sections, sliders, cards, hexagons, banners, and themed layouts.",
+                    "Connected the site to GitHub Pages and external project links.",
+                    "Created a project notebook-style page to organize academic, business, and featured projects."
+                ],
+                impactTitle: "Why It Matters",
+                impact: "This project matters because it helps me present my work professionally while also practicing front-end structure and design. It gives people a clearer view of who I am, what I build, and where I am trying to go.",
+                tags: ["HTML", "CSS", "GitHub Pages", "Portfolio", "Web Design"],
+                hexes: ["HTML", "CSS", "Design", "GitHub", "Brand"],
+                note: "Notebook note: This website is both a project and a presentation layer for everything else I build.",
+                banner: "",
+                hideBanner: true,
+                vision: "",
+                expanded: false,
+                primaryUrl: "",
+                primaryText: "",
+                primaryIcon: "",
+                secondaryUrl: "",
+                secondaryText: ""
+            }
+        };
+
+        function toggleSidebar() {
+            document.querySelector(".page-shell").classList.toggle("sidebar-collapsed");
+        }
+
+        function setTheme(theme) {
+            if (theme === "blue") {
+                document.body.classList.add("ryzn-theme");
+                document.documentElement.style.setProperty("--accent", "var(--blue)");
+                document.documentElement.style.setProperty("--accent-soft", "var(--blue-soft)");
+                document.documentElement.style.setProperty("--accent-border", "var(--blue-border)");
+            } else {
+                document.body.classList.remove("ryzn-theme");
+                document.documentElement.style.setProperty("--accent", "var(--purple)");
+                document.documentElement.style.setProperty("--accent-soft", "var(--purple-soft)");
+                document.documentElement.style.setProperty("--accent-border", "var(--purple-border)");
+            }
+        }
+
+        function updateActionLink(linkId, iconId, textId, url, text, iconType) {
+            const link = document.getElementById(linkId);
+            const icon = document.getElementById(iconId);
+            const label = document.getElementById(textId);
+
+            if (url && url.trim() !== "") {
+                link.href = url;
+                label.textContent = text;
+                icon.innerHTML = iconType === "demo" ? demoIcon : githubIcon;
+                link.classList.add("show");
+            } else {
+                link.href = "#";
+                label.textContent = "";
+                icon.innerHTML = "";
+                link.classList.remove("show");
+            }
+        }
+
+        function loadProject(projectKey, clickedButton) {
+            const project = projects[projectKey];
+
+            setTheme(project.theme);
+
+            document.getElementById("projectCategory").textContent = project.category;
+            document.getElementById("projectTitle").textContent = project.title;
+            document.getElementById("projectSummary").textContent = project.summary;
+            document.getElementById("problemTitle").textContent = project.problemTitle;
+            document.getElementById("projectProblem").textContent = project.problem;
+            document.getElementById("workTitle").textContent = project.workTitle;
+            document.getElementById("impactTitle").textContent = project.impactTitle;
+            document.getElementById("projectImpact").textContent = project.impact;
+            document.getElementById("projectNote").textContent = project.note;
+
+            const banner = document.getElementById("projectBanner");
+
+            if (project.hideBanner) {
+                banner.classList.add("hide");
+            } else {
+                banner.classList.remove("hide");
+                banner.style.backgroundImage = `
+                    linear-gradient(135deg, rgba(19, 24, 32, 0.25), rgba(19, 24, 32, 0.78)),
+                    url("${project.banner}")
+                `;
+            }
+
+            const visionStatement = document.getElementById("visionStatement");
+            if (project.vision && project.vision.trim() !== "") {
+                visionStatement.textContent = project.vision;
+                visionStatement.classList.add("show");
+            } else {
+                visionStatement.textContent = "";
+                visionStatement.classList.remove("show");
+            }
+
+            const approachCard = document.getElementById("approachCard");
+            const deepDiveCard = document.getElementById("deepDiveCard");
+            const endingCard = document.getElementById("endingCard");
+
+            if (project.expanded) {
+                approachCard.classList.remove("hidden");
+                deepDiveCard.classList.remove("hidden");
+                endingCard.classList.remove("hidden");
+
+                document.getElementById("approachTitle").textContent = project.approachTitle;
+                document.getElementById("projectApproach").textContent = project.approach;
+                document.getElementById("deepDiveTitle").textContent = project.deepDiveTitle;
+                document.getElementById("projectDeepDive").textContent = project.deepDive;
+                document.getElementById("endingTitle").textContent = project.endingTitle;
+                document.getElementById("projectEnding").textContent = project.ending;
+            } else {
+                approachCard.classList.add("hidden");
+                deepDiveCard.classList.add("hidden");
+                endingCard.classList.add("hidden");
+
+                document.getElementById("projectApproach").textContent = "";
+                document.getElementById("projectDeepDive").textContent = "";
+                document.getElementById("projectEnding").textContent = "";
+            }
+
+            updateActionLink(
+                "primaryProjectLink",
+                "primaryActionIcon",
+                "primaryProjectText",
+                project.primaryUrl,
+                project.primaryText,
+                project.primaryIcon
+            );
+
+            updateActionLink(
+                "secondaryProjectLink",
+                "secondaryActionIcon",
+                "secondaryProjectText",
+                project.secondaryUrl,
+                project.secondaryText,
+                "demo"
+            );
+
+            const workList = document.getElementById("projectWork");
+            workList.innerHTML = "";
+            project.work.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                workList.appendChild(li);
+            });
+
+            const tags = document.getElementById("projectTags");
+            tags.innerHTML = "";
+            project.tags.forEach(tag => {
+                const span = document.createElement("span");
+                span.className = "tag";
+                span.textContent = tag;
+                tags.appendChild(span);
+            });
+
+            document.getElementById("hexCluster").innerHTML = `
+                <div class="hex hex-main"><span>${project.hexes[0]}</span></div>
+                <div class="hex hex-1"><span>${project.hexes[1]}</span></div>
+                <div class="hex hex-2"><span>${project.hexes[2]}</span></div>
+                <div class="hex hex-3"><span>${project.hexes[3]}</span></div>
+                <div class="hex hex-4"><span>${project.hexes[4]}</span></div>
+            `;
+
+            document.querySelectorAll(".project-link").forEach(link => link.classList.remove("active"));
+            clickedButton.classList.add("active");
+        }
+
+        document.getElementById("primaryActionIcon").innerHTML = githubIcon;
+    </script>
+
+</body>
+</html>
